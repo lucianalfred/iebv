@@ -1,0 +1,73 @@
+@if (event(); as e) {
+  <article class="section">
+    <div class="container">
+      <a routerLink="/" fragment="eventos" class="back"><app-icon name="arrow-left" [size]="18" /> Notícias e eventos</a>
+
+      <div class="split detail">
+        <div>
+          <p class="eyebrow">{{ e.category }}</p>
+          <h1>{{ e.title }}</h1>
+
+          <dl class="facts">
+            <div>
+              <dt><app-icon name="calendar" [size]="20" /> Data</dt>
+              <dd><time [attr.datetime]="e.startDate">{{ e.dateLabel }}</time></dd>
+            </div>
+            @if (e.time) {
+              <div>
+                <dt><app-icon name="clock" [size]="20" /> Hora</dt>
+                <dd>{{ e.time }}</dd>
+              </div>
+            }
+            <div>
+              <dt><app-icon name="map-pin" [size]="20" /> Local</dt>
+              <dd>{{ e.place }}</dd>
+            </div>
+          </dl>
+
+          @for (p of e.body; track $index) {
+            <p class="lead">{{ p }}</p>
+          }
+
+          @for (h of e.highlights ?? []; track h.title) {
+            <h2 class="h">{{ h.title }}</h2>
+            <ul class="tags" role="list">
+              @for (item of h.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+          }
+
+          @if (e.contacts?.length) {
+            <h2 class="h">Informações</h2>
+            <p class="phones">
+              @for (c of e.contacts; track c) {
+                <a [href]="tel(c)" class="btn btn--outline btn--sm"><app-icon name="phone" [size]="16" /> {{ c }}</a>
+              }
+            </p>
+          }
+        </div>
+
+        <figure class="poster media-frame">
+          <app-responsive-image [image]="e.image" [priority]="true" sizes="(min-width: 900px) 45vw, 100vw" />
+          <figcaption class="visually-hidden">{{ e.image.alt }}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </article>
+
+  @if (others().length) {
+    <section class="section section--soft" aria-labelledby="outros-title">
+      <div class="container">
+        <h2 id="outros-title" class="others-title">Outros eventos</h2>
+        <div class="card-grid">
+          @for (o of others(); track o.slug) {
+            <app-event-card [event]="o" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else {
+  <app-not-found heading="Evento não encontrado" />
+}

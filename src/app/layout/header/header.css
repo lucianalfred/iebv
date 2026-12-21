@@ -1,0 +1,63 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgb(255 255 255 / 0.86);
+  backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.site-header.is-scrolled { border-bottom-color: var(--border); box-shadow: 0 6px 20px -16px rgb(6 43 72 / 0.35); }
+
+.bar { display: flex; align-items: center; gap: 1rem; height: var(--header-h); }
+
+.brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; text-decoration: none; }
+.brand img { height: 2.25rem; width: auto; }
+.brand-name {
+  display: flex; flex-direction: column;
+  padding-left: 0.75rem; border-left: 1px solid var(--border);
+  font-family: var(--font-heading); font-size: 0.8rem; font-weight: 600; line-height: 1.25; color: var(--navy);
+}
+@media (max-width: 379px) { .brand-name { display: none; } }
+
+.desktop-nav, .cta { display: none; }
+.desktop-nav ul { display: flex; gap: 0.25rem; margin: 0; padding: 0; }
+.desktop-nav a {
+  position: relative; display: block; padding: 0.5rem 0.85rem; border-radius: 999px;
+  font-size: 0.925rem; font-weight: 500; color: var(--text); text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+.desktop-nav a:hover { background: var(--navy-50); color: var(--navy); }
+.desktop-nav a.is-active { color: var(--navy); font-weight: 600; background: var(--navy-50); }
+
+.menu-toggle {
+  display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem;
+  border: 1px solid var(--border); border-radius: 0.75rem; background: var(--white); color: var(--navy); cursor: pointer;
+  transition: background-color 0.2s;
+}
+.menu-toggle:hover { background: var(--navy-50); }
+
+.mobile-panel {
+  position: absolute; inset: 100% 0 auto; background: var(--white); border-bottom: 1px solid var(--border);
+  box-shadow: 0 24px 40px -24px rgb(6 43 72 / 0.35);
+  visibility: hidden; opacity: 0; transform: translateY(-8px);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0.25s;
+}
+.mobile-panel.is-open { visibility: visible; opacity: 1; transform: none; }
+.mobile-panel nav { padding-block: 0.75rem 1.5rem; }
+.mobile-panel ul { margin: 0 0 1rem; padding: 0; }
+.mobile-panel li { border-bottom: 1px solid var(--border); }
+.mobile-panel a:not(.btn) {
+  display: flex; align-items: center; justify-content: space-between; padding: 1rem 0.25rem;
+  font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; color: var(--navy); text-decoration: none;
+}
+.mobile-panel a.is-active { text-decoration: underline; text-decoration-thickness: 2px; }
+.mobile-cta { width: 100%; }
+
+.backdrop { position: fixed; inset: 0; z-index: 40; background: rgb(4 29 49 / 0.35); }
+
+@media (min-width: 1024px) {
+  .desktop-nav, .cta { display: flex; }
+  .menu-toggle, .mobile-panel, .backdrop { display: none; }
+  .brand img { height: 2.5rem; }
+}

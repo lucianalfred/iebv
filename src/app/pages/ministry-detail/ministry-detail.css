@@ -1,0 +1,24 @@
+.back {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 2rem;
+  font-weight: 600; font-size: 0.925rem; text-decoration: none;
+}
+.back:hover { text-decoration: underline; }
+.detail { align-items: start; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+.panel {
+  padding: clamp(1.5rem, 4vw, 2.25rem); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+}
+.big { width: 5rem; height: 5rem; border-radius: 1.25rem; background: var(--navy); color: var(--white); }
+.panel h2 { font-size: 1.1rem; margin: 0.5rem 0 0.75rem; }
+.panel ul { margin: 0; padding: 0; }
+.panel li + li { border-top: 1px solid var(--border); }
+.panel a {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 0.25rem;
+  color: var(--text); font-weight: 500; text-decoration: none; transition: color 0.2s;
+}
+.panel a:hover { color: var(--navy); }
+.chev { margin-left: auto; color: var(--text-muted); }
+
+.rel-title { margin: 0 0 2rem; }

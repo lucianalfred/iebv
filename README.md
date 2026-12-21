@@ -1,59 +1,65 @@
-# IebvSite
+# Website da Igreja Evangélica de Bela Vista (IEBV)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+Site institucional em **Angular 22** com SSR e pré-renderização: cada página é gerada em HTML estático, o que é bom para SEO e para a velocidade. A identidade visual segue o logótipo oficial (navy `#062B48`) e o kit de marca em `../../imagens/logo e variacoes/brand-assets/`.
 
-## Development server
+## Executar localmente
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Requer Node.js ≥ 22 (neste computador: `~/.nvm/versions/node/v26.15.1`).
 
 ```bash
-ng generate component component-name
+npm install
+npm start            # desenvolvimento → http://localhost:4200
+npm test -- --watch=false
+npm run build        # produção → dist/iebv-site (pré-renderiza 10 páginas)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Para servir a build de produção (SSR):
 
 ```bash
-ng generate --help
+NG_ALLOWED_HOSTS=localhost PORT=4000 npm run serve:ssr:iebv-site
 ```
 
-## Building
+> **Produção:** o Angular rejeita pedidos de domínios não autorizados (proteção SSRF). Defina `NG_ALLOWED_HOSTS` com o domínio público (ex.: `NG_ALLOWED_HOSTS=www.exemplo.ao`) ou preencha `security.allowedHosts` em `angular.json`.
 
-To build the project run:
+## Estrutura
 
-```bash
-ng build
+```text
+src/
+├── index.html                  meta tags, Open Graph, favicon, JSON-LD (schema.org Church)
+├── styles.css                  sistema visual: cores, tipografia, botões, cartões, grelhas
+└── app/
+    ├── core/
+    │   ├── data/               ← TODO O CONTEÚDO EDITÁVEL
+    │   │   ├── church.ts       nome, localidade, telefones, email, redes, mapa, siteUrl
+    │   │   ├── schedule.ts     cultos e programação
+    │   │   ├── ministries.ts   ministérios e departamentos
+    │   │   ├── events.ts       notícias e eventos
+    │   │   ├── gallery.ts      fotografias da galeria
+    │   │   ├── images.ts       catálogo de imagens (WebP)
+    │   │   └── navigation.ts   menu
+    │   ├── models/             tipos TypeScript do conteúdo
+    │   └── services/seo.service.ts   título, description, OG e canonical por página
+    ├── layout/                 header (menu responsivo) e footer
+    ├── shared/
+    │   ├── components/         icon, responsive-image, section-heading, pending-badge, event-card
+    │   └── directives/reveal.ts   animação subtil ao entrar no ecrã
+    └── pages/
+        ├── home/               página inicial e as suas secções (hero-banner, welcome, about,
+        │                       schedule, ministries, news, gallery, contact)
+        ├── event-detail/       /eventos/:slug
+        ├── ministry-detail/    /ministerios/:slug
+        └── not-found/          404
+public/
+├── brand/                      logótipos SVG (navy, branco, compacto) + imagem de partilha
+├── images/                     imagens otimizadas em WebP (várias larguras)
+├── pwa/, favicon.*, apple-touch-icon.png, site.webmanifest, robots.txt
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Como actualizar o conteúdo
 
-## Running unit tests
+Edite apenas os ficheiros em `src/app/core/data/`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Informação por confirmar:** os itens com `pending: true` ou com valor `null` aparecem no site com a marca amarela "A confirmar". Depois de preencher a informação, mude `pending` para `false`.
+- **Novo evento:** acrescente um objeto a `EVENTS` (o mais recente primeiro). A página `/eventos/<slug>` é criada e pré-renderizada automaticamente.
+- **Novas imagens:** gere variantes WebP com o nome `public/images/<nome>-<largura>.webp`, registe-as em `images.ts` e use-as em `gallery.ts` ou `events.ts`.
+- **Domínio público:** preencha `siteUrl` em `church.ts`. Isso ativa o canonical e o `og:url`. Acrescente também o sitemap em `public/robots.txt`.

@@ -1,0 +1,54 @@
+@if (ministry(); as m) {
+  <article class="section">
+    <div class="container">
+      <a routerLink="/" fragment="ministerios" class="back"><app-icon name="arrow-left" [size]="18" /> Ministérios</a>
+
+      <div class="split detail">
+        <div>
+          <p class="eyebrow">Ministérios e departamentos</p>
+          <h1>{{ m.name }}</h1>
+          @if (m.pending) {
+            <p><app-pending-badge label="Informação a confirmar pela liderança" /></p>
+          }
+          @for (p of m.details; track $index) {
+            <p class="lead">{{ p }}</p>
+          }
+          <div class="actions">
+            <a [href]="tel(phone)" class="btn btn--primary"><app-icon name="phone" [size]="18" /> Quero participar</a>
+            <a routerLink="/" fragment="contactos" class="btn btn--outline">Outros contactos</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Outros ministérios">
+          <span class="icon-badge big"><app-icon [name]="m.icon" [size]="40" /></span>
+          <h2>Outros ministérios</h2>
+          <ul role="list">
+            @for (o of others(); track o.slug) {
+              <li>
+                <a [routerLink]="['/ministerios', o.slug]">
+                  <app-icon [name]="o.icon" [size]="18" /> {{ o.name }}
+                  <app-icon name="chevron-right" [size]="18" class="chev" />
+                </a>
+              </li>
+            }
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  @if (related().length) {
+    <section class="section section--soft" aria-labelledby="rel-title">
+      <div class="container">
+        <h2 id="rel-title" class="rel-title">Acções e eventos relacionados</h2>
+        <div class="card-grid card-grid--3">
+          @for (e of related(); track e.slug) {
+            <app-event-card [event]="e" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+} @else {
+  <app-not-found heading="Ministério não encontrado" />
+}

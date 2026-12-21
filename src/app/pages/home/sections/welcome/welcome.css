@@ -1,0 +1,22 @@
+.verse {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--navy);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--navy-50);
+}
+.verse p { margin: 0; font-family: var(--font-heading); font-size: 1.1rem; font-weight: 600; font-style: italic; color: var(--navy); }
+.verse cite { display: block; margin-top: 0.25rem; font-size: 0.875rem; font-style: normal; color: var(--text-muted); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 479px) { .actions .btn { flex: 1 1 100%; } }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--border);
+}
+.facts li { display: flex; flex-direction: column; gap: 0.15rem; }
+.facts strong { font-family: var(--font-heading); font-size: clamp(1.05rem, 2.4vw, 1.35rem); color: var(--navy); }
+.facts span { font-size: 0.8rem; line-height: 1.35; color: var(--text-muted); }
+
+.visual { aspect-ratio: 1092 / 590; }

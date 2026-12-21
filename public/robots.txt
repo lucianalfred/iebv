@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Quando o domínio público estiver definido, acrescentar:
+# Sitemap: https://<dominio>/sitemap.xml

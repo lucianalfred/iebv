@@ -1,0 +1,56 @@
+<header class="site-header" [class.is-scrolled]="scrolled() || open()">
+  <div class="container bar">
+    <a routerLink="/" fragment="inicio" class="brand" (click)="close()">
+      <img src="/brand/logo-compact.svg" alt="IEBV" width="89" height="40" />
+      <span class="brand-name">
+        <span>Igreja Evangélica</span>
+        <span>de Bela Vista</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navegação principal">
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li>
+            <a routerLink="/" [fragment]="link.id" [class.is-active]="active() === link.id"
+              [attr.aria-current]="active() === link.id ? 'location' : null">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a routerLink="/" [fragment]="cta.id" class="btn btn--primary btn--sm cta">
+      <app-icon name="map-pin" [size]="18" />
+      {{ cta.label }}
+    </a>
+
+    <button type="button" class="menu-toggle" (click)="toggle()" [attr.aria-expanded]="open()"
+      aria-controls="mobile-menu">
+      <app-icon [name]="open() ? 'x' : 'menu'" />
+      <span class="visually-hidden">{{ open() ? 'Fechar menu' : 'Abrir menu' }}</span>
+    </button>
+  </div>
+
+  <div id="mobile-menu" class="mobile-panel" [class.is-open]="open()" [attr.inert]="open() ? null : ''">
+    <nav class="container" aria-label="Navegação principal (móvel)">
+      <ul role="list">
+        @for (link of links; track link.id; let i = $index) {
+          <li [style.--i]="i">
+            <a routerLink="/" [fragment]="link.id" (click)="close()" [class.is-active]="active() === link.id">
+              {{ link.label }}
+              <app-icon name="chevron-right" [size]="20" />
+            </a>
+          </li>
+        }
+      </ul>
+      <a routerLink="/" [fragment]="cta.id" class="btn btn--primary mobile-cta" (click)="close()">
+        <app-icon name="map-pin" [size]="18" />
+        {{ cta.label }}
+      </a>
+    </nav>
+  </div>
+</header>
+
+@if (open()) {
+  <div class="backdrop" (click)="close()" aria-hidden="true"></div>
+}

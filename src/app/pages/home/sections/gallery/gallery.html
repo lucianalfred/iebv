@@ -1,0 +1,52 @@
+<section id="galeria" class="section" aria-labelledby="galeria-title">
+  <div class="container">
+    <app-section-heading eyebrow="Galeria" title="Momentos da nossa comunidade" headingId="galeria-title"
+      intro="Cultos, celebrações e acções ao serviço da Bela Vista." />
+
+    <div class="filters" role="group" aria-label="Filtrar fotografias">
+      @for (f of filters; track f.id) {
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+
+    <ul class="grid" role="list">
+      @for (item of items(); track item.image.base; let i = $index) {
+        <li>
+          <button type="button" class="tile" (click)="openAt(i)">
+            <app-responsive-image [image]="item.image" sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+            <span class="caption">
+              {{ item.caption }}
+              <app-icon name="zoom-in" [size]="18" />
+            </span>
+            <span class="visually-hidden">— ampliar</span>
+          </button>
+        </li>
+      }
+    </ul>
+    <p class="more">Mais fotografias dos cultos e actividades serão adicionadas em breve.</p>
+  </div>
+
+  <dialog #dialog class="lightbox" aria-label="Visualizador de fotografias" (keydown)="onKey($event)"
+    (click)="onBackdrop($event)" (close)="current.set(null)">
+    @if (currentItem(); as item) {
+      <figure>
+        <app-responsive-image [image]="item.image" sizes="90vw" />
+        <figcaption>
+          <span>{{ item.caption }}</span>
+          <span class="count">{{ (current() ?? 0) + 1 }} / {{ items().length }}</span>
+        </figcaption>
+      </figure>
+      <button type="button" class="nav prev" (click)="step(-1)">
+        <app-icon name="chevron-left" [size]="28" /><span class="visually-hidden">Anterior</span>
+      </button>
+      <button type="button" class="nav next" (click)="step(1)">
+        <app-icon name="chevron-right" [size]="28" /><span class="visually-hidden">Seguinte</span>
+      </button>
+      <button type="button" class="nav close" (click)="close()" autofocus>
+        <app-icon name="x" [size]="24" /><span class="visually-hidden">Fechar</span>
+      </button>
+    }
+  </dialog>
+</section>

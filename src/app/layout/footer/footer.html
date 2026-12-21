@@ -1,0 +1,60 @@
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <a routerLink="/" fragment="inicio" class="logo">
+        <img src="/brand/logo-white.svg" alt="IEBV — {{ church.name }}" width="168" height="85" loading="lazy" />
+      </a>
+      <p class="name">{{ church.name }}</p>
+      <p class="muted">
+        Comunidade cristã na {{ church.locality }}, membro da {{ church.denomination }}.
+      </p>
+      <blockquote>
+        “{{ church.anniversary.theme }}”
+        <cite>{{ church.anniversary.reference }}</cite>
+      </blockquote>
+    </div>
+
+    <nav aria-label="Navegação do rodapé">
+      <h2>Navegação</h2>
+      <ul role="list">
+        @for (link of links; track link.id) {
+          <li><a routerLink="/" [fragment]="link.id">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Contactos</h2>
+      <ul role="list" class="contacts">
+        <li><app-icon name="map-pin" [size]="18" /> {{ church.address ?? church.locality }}</li>
+        @for (phone of church.phones; track phone) {
+          <li><app-icon name="phone" [size]="18" /> <a [href]="tel(phone)">{{ phone }}</a></li>
+        }
+        @if (church.email) {
+          <li><app-icon name="mail" [size]="18" /> <a [href]="'mailto:' + church.email">{{ church.email }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2>Redes sociais</h2>
+      @if (church.socials.length) {
+        <ul role="list">
+          @for (s of church.socials; track s.url) {
+            <li><a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a></li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">Em breve.</p>
+      }
+    </div>
+  </div>
+
+  <div class="container bottom">
+    <p>© {{ year }} {{ church.name }}. Todos os direitos reservados.</p>
+    <a routerLink="/" fragment="inicio" class="top">
+      Voltar ao topo
+      <app-icon name="arrow-right" [size]="16" class="up" />
+    </a>
+  </div>
+</footer>

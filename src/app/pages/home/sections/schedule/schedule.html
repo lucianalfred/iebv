@@ -1,0 +1,39 @@
+<section id="cultos" class="section" aria-labelledby="cultos-title">
+  <div class="container">
+    <app-section-heading eyebrow="Cultos e programação" title="Venha adorar connosco" headingId="cultos-title"
+      intro="Encontros semanais de louvor, oração e estudo da Palavra. Todos são bem-vindos." />
+
+    @if (hasPending) {
+      <div class="notice" role="note">
+        <app-icon name="info" [size]="20" />
+        <p>
+          Os dias e horários estão a ser confirmados pela liderança. Para informações actualizadas, contacte-nos pelo
+          <a [href]="tel(phone)">{{ phone }}</a>.
+        </p>
+      </div>
+    }
+
+    <div class="card-grid card-grid--4">
+      @for (item of items; track item.title) {
+        <article class="card card--interactive" appReveal>
+          <span class="icon-badge"><app-icon [name]="item.icon" /></span>
+          <h3>{{ item.title }}</h3>
+          <dl class="when">
+            <div>
+              <dt><app-icon name="calendar" [size]="16" /><span class="visually-hidden">Dia</span></dt>
+              <dd [class.tbd]="!item.day">{{ item.day ?? 'Dia a confirmar' }}</dd>
+            </div>
+            <div>
+              <dt><app-icon name="clock" [size]="16" /><span class="visually-hidden">Hora</span></dt>
+              <dd [class.tbd]="!item.time">{{ item.time ?? 'Horário a confirmar' }}</dd>
+            </div>
+          </dl>
+          <p class="desc">{{ item.description }}</p>
+          @if (item.pending) {
+            <app-pending-badge class="badge" />
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+<section id="contactos" class="section section--soft" aria-labelledby="contactos-title">
+  <div class="container split">
+    <div>
+      <app-section-heading eyebrow="Contactos e localização" title="Venha visitar-nos" headingId="contactos-title"
+        intro="Será uma alegria recebê-lo. Fale connosco para saber mais sobre a igreja, os cultos e as actividades." />
+
+      <ul class="info" role="list">
+        <li>
+          <span class="icon-badge"><app-icon name="map-pin" /></span>
+          <div>
+            <h3>Localização</h3>
+            <p>{{ church.address ?? church.locality }}</p>
+            @if (!church.address) {
+              <app-pending-badge label="Endereço completo a confirmar" />
+            }
+          </div>
+        </li>
+        <li>
+          <span class="icon-badge"><app-icon name="phone" /></span>
+          <div>
+            <h3>Telefone</h3>
+            @for (phone of church.phones; track phone) {
+              <p><a [href]="tel(phone)">{{ phone }}</a></p>
+            }
+          </div>
+        </li>
+        <li>
+          <span class="icon-badge"><app-icon name="mail" /></span>
+          <div>
+            <h3>Email</h3>
+            @if (church.email) {
+              <p><a [href]="'mailto:' + church.email">{{ church.email }}</a></p>
+            } @else {
+              <app-pending-badge label="Email institucional a confirmar" />
+            }
+          </div>
+        </li>
+        <li>
+          <span class="icon-badge"><app-icon name="globe" /></span>
+          <div>
+            <h3>Redes sociais</h3>
+            @if (church.socials.length) {
+              <p class="socials">
+                @for (s of church.socials; track s.url) {
+                  <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+                }
+              </p>
+            } @else {
+              <app-pending-badge label="Perfis a confirmar" />
+            }
+          </div>
+        </li>
+        <li>
+          <span class="icon-badge"><app-icon name="clock" /></span>
+          <div>
+            <h3>Atendimento</h3>
+            @if (church.officeHours) {
+              <p>{{ church.officeHours }}</p>
+            } @else {
+              <app-pending-badge label="Horário a confirmar" />
+            }
+          </div>
+        </li>
+      </ul>
+
+      <div class="actions">
+        <a [href]="tel(church.phones[0])" class="btn btn--primary">
+          <app-icon name="phone" [size]="18" /> Ligar agora
+        </a>
+        <a [href]="mapsLink" class="btn btn--outline" target="_blank" rel="noopener">
+          <app-icon name="external-link" [size]="18" /> Abrir no Google Maps
+        </a>
+      </div>
+    </div>
+
+    <div class="map media-frame">
+      <iframe [src]="mapSrc" title="Mapa: {{ church.name }}, {{ church.locality }}" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p class="map-note">Localização aproximada pela pesquisa “{{ church.mapQuery }}”.</p>
+    </div>
+  </div>
+</section>

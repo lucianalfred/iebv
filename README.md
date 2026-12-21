@@ -26,7 +26,8 @@ NG_ALLOWED_HOSTS=localhost PORT=4000 npm run serve:ssr:iebv-site
 ```text
 src/
 ├── index.html                  meta tags, Open Graph, favicon, JSON-LD (schema.org Church)
-├── styles.css                  sistema visual: cores, tipografia, botões, cartões, grelhas
+├── styles.css                  sistema visual editorial: cores (navy #062B48 + creme), tipografia,
+│                               botões, cartões, grelhas
 └── app/
     ├── core/
     │   ├── data/               ← TODO O CONTEÚDO EDITÁVEL
@@ -39,12 +40,13 @@ src/
     │   │   └── navigation.ts   menu
     │   ├── models/             tipos TypeScript do conteúdo
     │   └── services/seo.service.ts   título, description, OG e canonical por página
-    ├── layout/                 header (menu responsivo) e footer
+    ├── layout/                 header (menu em ecrã inteiro com <dialog>) e footer
     ├── shared/
-    │   ├── components/         icon, responsive-image, section-heading, pending-badge, event-card
+    │   ├── components/         icon, responsive-image, section-heading, pending-badge, event-card,
+    │   │                       drip (divisória ondulada entre secções)
     │   └── directives/reveal.ts   animação subtil ao entrar no ecrã
     └── pages/
-        ├── home/               página inicial e as suas secções (hero-banner, welcome, about,
+        ├── home/               página inicial e as suas secções (hero, about, faith,
         │                       schedule, ministries, news, gallery, contact)
         ├── event-detail/       /eventos/:slug
         ├── ministry-detail/    /ministerios/:slug
@@ -54,6 +56,10 @@ public/
 ├── images/                     imagens otimizadas em WebP (várias larguras)
 ├── pwa/, favicon.*, apple-touch-icon.png, site.webmanifest, robots.txt
 ```
+
+## Design
+
+Estilo editorial: títulos condensados em maiúsculas (Anton), frases manuscritas sobrepostas (Caveat Brush), rótulos em monoespaçada (IBM Plex Mono) e texto corrido em Inter. As fontes são servidas localmente através dos pacotes `@fontsource` (ver `styles` em `angular.json`), sem pedidos a serviços externos.
 
 ## Como actualizar o conteúdo
 

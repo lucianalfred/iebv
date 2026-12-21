@@ -1,41 +1,21 @@
 import { ScheduleItem } from '../models/content.models';
 
 /**
- * Programação semanal — EXEMPLO EDITÁVEL.
- * Nenhum dia/horário foi fornecido pela igreja: preencher `day` e `time`
- * e mudar `pending` para false à medida que forem confirmados.
+ * Programação semanal — fornecida pela igreja ("Confira a nossa programação").
+ * Para alterar, edite dia/hora aqui. `description` é opcional.
  */
 export const SCHEDULE: ScheduleItem[] = [
+  { title: 'Culto de Edificação', day: 'Terça-feira', time: '19h00', icon: 'book-open', pending: false },
+  { title: 'Culto de Mulheres', day: 'Quarta-feira', time: '08h00', icon: 'heart', pending: false },
+  { title: 'Células de Oração', day: 'Quinta-feira', time: '19h00', icon: 'users', pending: false },
+  { title: 'Culto de Oração', day: 'Sexta-feira', time: '19h00', icon: 'heart', pending: false },
+  { title: 'Culto Jovem', day: 'Sábado', time: '15h00', icon: 'music', pending: false },
   {
-    title: 'Culto de Adoração',
-    day: null,
-    time: null,
-    description: 'Momento de louvor, oração e pregação da Palavra para toda a família.',
+    title: 'Culto Dominical',
+    day: 'Domingo',
+    time: '09h00',
+    description: 'Ação de Graças.',
     icon: 'cross',
-    pending: true,
-  },
-  {
-    title: 'Estudo Bíblico',
-    day: null,
-    time: null,
-    description: 'Encontro de estudo e partilha das Escrituras.',
-    icon: 'book-open',
-    pending: true,
-  },
-  {
-    title: 'Reunião de Oração',
-    day: null,
-    time: null,
-    description: 'Tempo dedicado à intercessão pela igreja, pelas famílias e pela comunidade.',
-    icon: 'heart',
-    pending: true,
-  },
-  {
-    title: 'Escola Dominical',
-    day: null,
-    time: null,
-    description: 'Ensino bíblico organizado por classes e idades.',
-    icon: 'users',
-    pending: true,
+    pending: false,
   },
 ];

@@ -1,25 +1,26 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CHURCH } from '../../core/data/church';
 import { SeoService } from '../../core/services/seo.service';
+import { Drip } from '../../shared/components/drip/drip';
 import { About } from './sections/about/about';
 import { Contact } from './sections/contact/contact';
+import { Faith } from './sections/faith/faith';
 import { Gallery } from './sections/gallery/gallery';
-import { HeroBanner } from './sections/hero-banner/hero-banner';
+import { Hero } from './sections/hero/hero';
 import { Ministries } from './sections/ministries/ministries';
 import { News } from './sections/news/news';
 import { Schedule } from './sections/schedule/schedule';
-import { Welcome } from './sections/welcome/welcome';
 
 @Component({
   selector: 'app-home',
-  imports: [HeroBanner, Welcome, About, Schedule, Ministries, News, Gallery, Contact],
+  imports: [Hero, About, Faith, Schedule, Ministries, News, Gallery, Contact, Drip],
   template: `
-    <div id="inicio">
-      <app-hero-banner />
-      <app-welcome />
-    </div>
+    <app-hero />
     <app-about />
+    <app-faith />
+    <app-drip from="var(--cream)" to="var(--navy)" />
     <app-schedule />
+    <app-drip from="var(--navy)" to="var(--cream)" />
     <app-ministries />
     <app-news />
     <app-gallery />

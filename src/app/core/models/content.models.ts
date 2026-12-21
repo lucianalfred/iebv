@@ -19,7 +19,7 @@ export interface ScheduleItem {
   title: string;
   day: string | null;
   time: string | null;
-  description: string;
+  description?: string;
   icon: IconName;
   /** true = conteúdo de exemplo à espera de confirmação oficial. */
   pending: boolean;

@@ -8,9 +8,9 @@ import { Reveal } from '../../../../shared/directives/reveal';
   selector: 'app-news',
   imports: [EventCard, SectionHeading, Reveal],
   template: `
-    <section id="eventos" class="section section--soft" aria-labelledby="eventos-title">
+    <section id="eventos" class="section" aria-labelledby="eventos-title">
       <div class="container">
-        <app-section-heading eyebrow="Notícias e eventos" title="A vida da igreja" headingId="eventos-title"
+        <app-section-heading eyebrow="Notícias e eventos" script="o que acontece" title="A vida da igreja" headingId="eventos-title"
           intro="Celebrações, cultos especiais e acções ao serviço da comunidade da Bela Vista." />
         <div class="card-grid card-grid--3">
           @for (event of events; track event.slug) {

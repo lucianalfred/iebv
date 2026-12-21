@@ -1,41 +1,66 @@
-<section id="sobre" class="section section--soft" aria-labelledby="sobre-title">
+<section id="sobre" class="section about" aria-labelledby="sobre-title">
+  <img class="symbol" src="/brand/symbol.svg" alt="" width="600" height="600" loading="lazy" aria-hidden="true" />
+
   <div class="container">
     <div class="split">
       <div appReveal>
-        <app-section-heading eyebrow="Sobre a igreja" title="Uma igreja que deseja ver Cristo crescer"
-          headingId="sobre-title" />
-        <p>
-          A <strong>{{ church.name }}</strong> ({{ church.shortName }}) é uma comunidade cristã evangélica na
-          {{ church.locality }}, membro da {{ church.denomination }}.
-        </p>
+        <p class="eyebrow">Sobre a igreja</p>
+        <h2 id="sobre-title">Uma igreja que deseja ver Cristo crescer</h2>
 
-        <h3 class="sub"><app-icon name="history" [size]="20" /> A nossa história</h3>
-        <p>
-          Em Dezembro de 2026, a {{ church.shortName }} celebrou o seu {{ church.anniversary.edition }}.º aniversário,
-          sob o tema “{{ church.anniversary.theme }}” ({{ church.anniversary.reference }}), com uma semana de
-          celebração e uma Feira de Saúde aberta à comunidade.
-        </p>
-        <p class="pending-note">
-          <app-pending-badge label="Por completar" />
-          A história completa da igreja — fundação, percurso e liderança — será publicada brevemente.
-        </p>
+        <div class="body">
+          <p>
+            A <strong>{{ church.name }}</strong> ({{ church.shortName }}) é uma comunidade cristã evangélica na
+            {{ church.locality }}, membro da {{ church.denomination }}.
+          </p>
+          <h3>A nossa história</h3>
+          <p>
+            Em Dezembro de 2026, a {{ church.shortName }} celebrou o seu {{ church.anniversary.edition }}.º aniversário,
+            sob o tema “{{ church.anniversary.theme }}” ({{ church.anniversary.reference }}), com uma semana de
+            celebração e uma Feira de Saúde aberta à comunidade.
+          </p>
+          <p class="pending-note">
+            <app-pending-badge label="Por completar" />
+            A história completa — fundação, percurso e liderança — será publicada brevemente.
+          </p>
+        </div>
+
+        <ul class="marks" role="list" aria-label="A vida da igreja">
+          @for (m of marks; track m.label) {
+            <li>
+              <app-icon [name]="m.icon" [size]="30" />
+              <span>{{ m.label }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div appReveal>
+        <div class="media-frame photo">
+          <app-responsive-image [image]="image" sizes="(min-width: 900px) 45vw, 100vw" />
+        </div>
+        <dl class="facts">
+          <div>
+            <dt class="label">Membro da</dt>
+            <dd class="value">{{ church.denomination }}</dd>
+          </div>
+          <div>
+            <dt class="label">{{ church.anniversary.edition }}.º aniversário</dt>
+            <dd class="value">15 a 20 de Dezembro de 2026</dd>
+          </div>
+          <div>
+            <dt class="label">Lema</dt>
+            <dd class="value">“{{ church.anniversary.motto }}”</dd>
+          </div>
+        </dl>
         <a routerLink="/eventos/15-aniversario" class="link-arrow">
           Ver o 15.º aniversário <app-icon name="arrow-right" [size]="18" />
         </a>
       </div>
-
-      <aside class="motto" appReveal aria-label="Lema do 15.º aniversário">
-        <span class="number" aria-hidden="true">{{ church.anniversary.edition }}</span>
-        <p class="label">anos de caminhada</p>
-        <p class="quote">“{{ church.anniversary.motto }}”</p>
-        <p class="ref">Lema do {{ church.anniversary.edition }}.º aniversário · {{ church.anniversary.reference }}</p>
-      </aside>
     </div>
 
-    <div class="card-grid card-grid--3 pillars">
+    <div class="pillars">
       @for (p of pillars; track p.title) {
-        <article class="card" appReveal>
-          <span class="icon-badge"><app-icon [name]="p.icon" /></span>
+        <article appReveal>
           <h3>{{ p.title }}</h3>
           @if (p.text) {
             <p>{{ p.text }}</p>

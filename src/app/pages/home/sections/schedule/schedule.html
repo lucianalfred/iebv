@@ -1,39 +1,43 @@
-<section id="cultos" class="section" aria-labelledby="cultos-title">
-  <div class="container">
-    <app-section-heading eyebrow="Cultos e programação" title="Venha adorar connosco" headingId="cultos-title"
-      intro="Encontros semanais de louvor, oração e estudo da Palavra. Todos são bem-vindos." />
+<section id="cultos" class="section section--navy" aria-labelledby="cultos-title">
+  <div class="container layout">
+    <div class="head">
+      <p class="script" aria-hidden="true">Venha adorar</p>
+      <h2 id="cultos-title">Cultos e programação</h2>
+      <p class="lead">De terça a domingo, a igreja está reunida. Todos são bem-vindos.</p>
 
-    @if (hasPending) {
-      <div class="notice" role="note">
-        <app-icon name="info" [size]="20" />
-        <p>
-          Os dias e horários estão a ser confirmados pela liderança. Para informações actualizadas, contacte-nos pelo
-          <a [href]="tel(phone)">{{ phone }}</a>.
+      @if (hasPending) {
+        <p class="notice" role="note">
+          <app-icon name="info" [size]="18" />
+          <span>
+            Dias e horários em confirmação pela liderança. Informações:
+            <a [href]="tel(phone)">{{ phone }}</a>
+          </span>
         </p>
-      </div>
-    }
-
-    <div class="card-grid card-grid--4">
-      @for (item of items; track item.title) {
-        <article class="card card--interactive" appReveal>
-          <span class="icon-badge"><app-icon [name]="item.icon" /></span>
-          <h3>{{ item.title }}</h3>
-          <dl class="when">
-            <div>
-              <dt><app-icon name="calendar" [size]="16" /><span class="visually-hidden">Dia</span></dt>
-              <dd [class.tbd]="!item.day">{{ item.day ?? 'Dia a confirmar' }}</dd>
-            </div>
-            <div>
-              <dt><app-icon name="clock" [size]="16" /><span class="visually-hidden">Hora</span></dt>
-              <dd [class.tbd]="!item.time">{{ item.time ?? 'Horário a confirmar' }}</dd>
-            </div>
-          </dl>
-          <p class="desc">{{ item.description }}</p>
-          @if (item.pending) {
-            <app-pending-badge class="badge" />
-          }
-        </article>
       }
     </div>
+
+    <ol class="rows" role="list">
+      @for (item of items; track item.title; let i = $index) {
+        <li class="row" appReveal>
+          <span class="num">0{{ i + 1 }}</span>
+          <div class="what">
+            <h3>{{ item.title }}</h3>
+            @if (item.description) {
+              <p>{{ item.description }}</p>
+            }
+          </div>
+          <dl class="when">
+            <div>
+              <dt class="label">Dia</dt>
+              <dd [class.tbd]="!item.day">{{ item.day ?? 'A confirmar' }}</dd>
+            </div>
+            <div>
+              <dt class="label">Hora</dt>
+              <dd class="time" [class.tbd]="!item.time">{{ item.time ?? 'A confirmar' }}</dd>
+            </div>
+          </dl>
+        </li>
+      }
+    </ol>
   </div>
 </section>

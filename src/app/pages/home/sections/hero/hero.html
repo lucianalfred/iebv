@@ -1,0 +1,37 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="container intro">
+    <div class="title-wrap">
+      <h1 id="hero-title">
+        <span class="visually-hidden">{{ church.name }} — </span>
+        <span class="line">Uma família</span>
+        <span class="line">de fé na</span>
+        <span class="line">Bela Vista</span>
+      </h1>
+      <p class="script brush" aria-hidden="true">Importa que <br />Ele cresça</p>
+    </div>
+
+    <div class="aside">
+      <p class="label">{{ church.name }}<br />{{ church.locality }} · UIEA</p>
+      <p class="text">
+        Uma comunidade reunida em Cristo pela Palavra, pela oração e pela comunhão. As portas estão abertas para si e
+        para a sua família.
+      </p>
+      <p class="verse">“{{ church.anniversary.theme }}” — <span class="value">{{ church.anniversary.reference }}</span></p>
+      <div class="actions">
+        <a routerLink="/" fragment="cultos" class="btn btn--primary">
+          <app-icon name="clock" [size]="18" /> Cultos
+        </a>
+        <a routerLink="/" fragment="contactos" class="btn btn--outline">
+          <app-icon name="map-pin" [size]="18" /> Como chegar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <app-drip from="var(--cream)" to="var(--navy-deep)" />
+  <figure class="band">
+    <app-responsive-image class="banner" [image]="banner" [priority]="true" sizes="(min-width: 1024px) 1000px, 100vw" />
+    <figcaption class="visually-hidden">{{ banner.alt }}</figcaption>
+  </figure>
+  <app-drip from="var(--navy-deep)" to="var(--cream)" />
+</section>

@@ -1,82 +1,75 @@
-<section id="contactos" class="section section--soft" aria-labelledby="contactos-title">
+<section id="contactos" class="section contact" aria-labelledby="contactos-title">
   <div class="container split">
     <div>
-      <app-section-heading eyebrow="Contactos e localização" title="Venha visitar-nos" headingId="contactos-title"
+      <app-section-heading eyebrow="Contactos e localização" script="venha" title="Visitar-nos" headingId="contactos-title"
         intro="Será uma alegria recebê-lo. Fale connosco para saber mais sobre a igreja, os cultos e as actividades." />
 
-      <ul class="info" role="list">
-        <li>
-          <span class="icon-badge"><app-icon name="map-pin" /></span>
-          <div>
-            <h3>Localização</h3>
-            <p>{{ church.address ?? church.locality }}</p>
+      <dl class="info">
+        <div>
+          <dt class="label">Localização</dt>
+          <dd>
+            <span class="value">{{ church.address ?? church.locality }}</span>
             @if (!church.address) {
               <app-pending-badge label="Endereço completo a confirmar" />
             }
-          </div>
-        </li>
-        <li>
-          <span class="icon-badge"><app-icon name="phone" /></span>
-          <div>
-            <h3>Telefone</h3>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">Telefone</dt>
+          <dd>
             @for (phone of church.phones; track phone) {
-              <p><a [href]="tel(phone)">{{ phone }}</a></p>
+              <a class="value" [href]="tel(phone)">{{ phone }}</a>
             }
-          </div>
-        </li>
-        <li>
-          <span class="icon-badge"><app-icon name="mail" /></span>
-          <div>
-            <h3>Email</h3>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">Email</dt>
+          <dd>
             @if (church.email) {
-              <p><a [href]="'mailto:' + church.email">{{ church.email }}</a></p>
+              <a class="value" [href]="'mailto:' + church.email">{{ church.email }}</a>
             } @else {
-              <app-pending-badge label="Email institucional a confirmar" />
+              <app-pending-badge />
             }
-          </div>
-        </li>
-        <li>
-          <span class="icon-badge"><app-icon name="globe" /></span>
-          <div>
-            <h3>Redes sociais</h3>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">Redes sociais</dt>
+          <dd>
             @if (church.socials.length) {
-              <p class="socials">
-                @for (s of church.socials; track s.url) {
-                  <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
-                }
-              </p>
+              @for (s of church.socials; track s.url) {
+                <a class="value" [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+              }
             } @else {
-              <app-pending-badge label="Perfis a confirmar" />
+              <app-pending-badge />
             }
-          </div>
-        </li>
-        <li>
-          <span class="icon-badge"><app-icon name="clock" /></span>
-          <div>
-            <h3>Atendimento</h3>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">Atendimento</dt>
+          <dd>
             @if (church.officeHours) {
-              <p>{{ church.officeHours }}</p>
+              <span class="value">{{ church.officeHours }}</span>
             } @else {
-              <app-pending-badge label="Horário a confirmar" />
+              <app-pending-badge />
             }
-          </div>
-        </li>
-      </ul>
+          </dd>
+        </div>
+      </dl>
 
       <div class="actions">
         <a [href]="tel(church.phones[0])" class="btn btn--primary">
           <app-icon name="phone" [size]="18" /> Ligar agora
         </a>
         <a [href]="mapsLink" class="btn btn--outline" target="_blank" rel="noopener">
-          <app-icon name="external-link" [size]="18" /> Abrir no Google Maps
+          <app-icon name="external-link" [size]="18" /> Google Maps
         </a>
       </div>
     </div>
 
-    <div class="map media-frame">
+    <div class="map">
       <iframe [src]="mapSrc" title="Mapa: {{ church.name }}, {{ church.locality }}" loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"></iframe>
-      <p class="map-note">Localização aproximada pela pesquisa “{{ church.mapQuery }}”.</p>
+      <p class="map-note">Localização aproximada — a confirmar</p>
     </div>
   </div>
 </section>

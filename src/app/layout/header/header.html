@@ -1,56 +1,50 @@
-<header class="site-header" [class.is-scrolled]="scrolled() || open()">
-  <div class="container bar">
-    <a routerLink="/" fragment="inicio" class="brand" (click)="close()">
-      <img src="/brand/logo-compact.svg" alt="IEBV" width="89" height="40" />
-      <span class="brand-name">
-        <span>Igreja Evangélica</span>
-        <span>de Bela Vista</span>
-      </span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navegação principal">
-      <ul role="list">
-        @for (link of links; track link.id) {
-          <li>
-            <a routerLink="/" [fragment]="link.id" [class.is-active]="active() === link.id"
-              [attr.aria-current]="active() === link.id ? 'location' : null">{{ link.label }}</a>
-          </li>
-        }
-      </ul>
-    </nav>
-
-    <a routerLink="/" [fragment]="cta.id" class="btn btn--primary btn--sm cta">
-      <app-icon name="map-pin" [size]="18" />
-      {{ cta.label }}
-    </a>
-
-    <button type="button" class="menu-toggle" (click)="toggle()" [attr.aria-expanded]="open()"
-      aria-controls="mobile-menu">
-      <app-icon [name]="open() ? 'x' : 'menu'" />
-      <span class="visually-hidden">{{ open() ? 'Fechar menu' : 'Abrir menu' }}</span>
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <div class="bar">
+    <button type="button" class="menu-toggle" (click)="toggle()" [attr.aria-expanded]="open()" aria-controls="site-menu">
+      <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      <span class="menu-label">Menu</span>
     </button>
-  </div>
 
-  <div id="mobile-menu" class="mobile-panel" [class.is-open]="open()" [attr.inert]="open() ? null : ''">
-    <nav class="container" aria-label="Navegação principal (móvel)">
-      <ul role="list">
-        @for (link of links; track link.id; let i = $index) {
-          <li [style.--i]="i">
-            <a routerLink="/" [fragment]="link.id" (click)="close()" [class.is-active]="active() === link.id">
-              {{ link.label }}
-              <app-icon name="chevron-right" [size]="20" />
-            </a>
-          </li>
-        }
-      </ul>
-      <a routerLink="/" [fragment]="cta.id" class="btn btn--primary mobile-cta" (click)="close()">
-        <app-icon name="map-pin" [size]="18" />
-        {{ cta.label }}
-      </a>
-    </nav>
+    <a routerLink="/" fragment="inicio" class="brand">
+      <img src="/brand/logo-compact.svg" alt="IEBV — {{ church.name }}" width="89" height="40" />
+    </a>
+
+    <a routerLink="/" [fragment]="cta.id" class="cta">
+      <app-icon name="map-pin" [size]="16" />
+      <span>{{ cta.label }}</span>
+    </a>
   </div>
 </header>
 
-@if (open()) {
-  <div class="backdrop" (click)="close()" aria-hidden="true"></div>
-}
+<dialog #menu id="site-menu" class="menu" aria-label="Menu principal" (close)="open.set(false)">
+  <div class="menu-inner">
+    <div class="menu-top">
+      <img src="/brand/logo-compact-white.svg" alt="" width="89" height="40" />
+      <button type="button" class="close" (click)="close()" autofocus>
+        <app-icon name="x" [size]="26" /><span class="visually-hidden">Fechar menu</span>
+      </button>
+    </div>
+
+    <nav aria-label="Navegação principal">
+      <ol role="list">
+        @for (link of links; track link.id; let i = $index) {
+          <li [style.--i]="i">
+            <a routerLink="/" [fragment]="link.id" (click)="close()">
+              <span class="num">0{{ i + 1 }}</span>{{ link.label }}
+            </a>
+          </li>
+        }
+      </ol>
+    </nav>
+
+    <div class="menu-foot">
+      <p class="script">Importa que Ele cresça</p>
+      <p class="mono">
+        {{ church.name }} · {{ church.locality }}
+        @for (phone of church.phones; track phone) {
+          <br /><a [href]="tel(phone)">{{ phone }}</a>
+        }
+      </p>
+    </div>
+  </div>
+</dialog>
